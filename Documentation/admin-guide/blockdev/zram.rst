@@ -112,6 +112,12 @@ of 9::
 This must be done before setting `disksize`; the compression algorithm
 cannot be changed after the device has been initialized.
 
+On ARM64 with kernel-mode NEON support, safe full-block LZ4 and LZ4HC
+decompression uses the vector decoder when the input and output exceed
+128 bytes and SIMD is available. Short buffers, overlapping in-place
+buffers, early boot, and contexts that cannot use SIMD retain the generic
+decoder. This does not change the selected compression algorithm.
+
 
 For the time being, the `comp_algorithm` content does not necessarily
 show every compression algorithm supported by the kernel. We keep this
