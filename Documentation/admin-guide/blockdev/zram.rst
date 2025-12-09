@@ -102,6 +102,17 @@ Examples::
 	#select lzo compression algorithm
 	echo lzo > /sys/block/zram0/comp_algorithm
 
+The LZ4HC algorithm can be selected before initializing the device. It
+generally trades additional CPU time for a better compression ratio than
+LZ4. The Crypto API LZ4HC implementation uses a fixed compression level
+of 9::
+
+	echo lz4hc > /sys/block/zram0/comp_algorithm
+
+This must be done before setting `disksize`; the compression algorithm
+cannot be changed after the device has been initialized.
+
+
 For the time being, the `comp_algorithm` content does not necessarily
 show every compression algorithm supported by the kernel. We keep this
 list primarily to simplify device configuration and one can configure
